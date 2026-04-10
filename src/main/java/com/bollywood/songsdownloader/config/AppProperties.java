@@ -46,21 +46,27 @@ public class AppProperties {
     /** Preferred audio quality (e.g., "320kbps", "128kbps"). */
     private String preferredQuality = "320kbps";
 
-    /** Crawl settings nested block. */
+    /**
+     * Crawl settings nested block.
+     * Includes depth limits and politeness delays.
+     */
     @NotNull
     private Crawl crawl = new Crawl();
 
     @Data
     public static class Crawl {
-        /** Maximum crawl depth from the starting URL. */
+        /** Maximum crawl depth from the starting URL (BFS levels). */
         @Min(1)
         private int maxDepth = 3;
 
-        /** Maximum number of pages to crawl per session. */
+        /** Maximum number of pages to crawl per single session. */
         @Min(1)
         private int maxPages = 200;
 
-        /** Milliseconds of polite delay between requests to same host. */
+        /**
+         * Milliseconds of polite delay between requests to the same host.
+         * Helps avoid being blocked as a bot.
+         */
         @Min(0)
         private long politenessDelayMs = 300;
     }

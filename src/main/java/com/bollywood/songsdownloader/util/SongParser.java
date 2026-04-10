@@ -149,6 +149,8 @@ public class SongParser {
         try {
             String path = url.split("\\?")[0];
             String filename = path.substring(path.lastIndexOf('/') + 1);
+            // Decode URL-encoded characters (e.g., %20 -> space)
+            filename = java.net.URLDecoder.decode(filename, java.nio.charset.StandardCharsets.UTF_8);
             return filename.replace(".mp3", "").replace("-", " ").replace("_", " ").strip();
         } catch (Exception e) {
             return "Unknown";

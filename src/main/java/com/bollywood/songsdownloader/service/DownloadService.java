@@ -106,8 +106,9 @@ public class DownloadService {
             }
 
         } catch (Exception ex) {
-            log.error("[{}] Failed downloading song id={}: {}",
-                    Thread.currentThread().getName(), song.getId(), ex.getMessage(), ex);
+            log.error("[{}] Failed downloading '{}' for movie '{}' (URL: {}): {}",
+                    Thread.currentThread().getName(), song.getTitle(), song.getMovieName(),
+                    song.getDownloadUrl(), ex.getMessage(), ex);
             return CompletableFuture.completedFuture(markFailed(song, ex.getMessage()));
         }
     }

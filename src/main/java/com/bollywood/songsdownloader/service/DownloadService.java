@@ -87,19 +87,23 @@ public class DownloadService {
 
             // Write to a temp file first; then atomic move (avoids partial files)
             Path tempFile = Files.createTempFile("song-", ".tmp");
-            try (InputStream body = response.body()) {
-                Files.copy(body, tempFile, StandardCopyOption.REPLACE_EXISTING);
+            try {
+                try (InputStream body = response.body()) {
+                    Files.copy(body, tempFile, StandardCopyOption.REPLACE_EXISTING);
+                }
+
+                long fileSizeBytes = Files.size(tempFile);
+                Files.move(tempFile, outputPath, StandardCopyOption.REPLACE_EXISTING,
+                        StandardCopyOption.ATOMIC_MOVE);
+
+                song.setFileSizeBytes(fileSizeBytes);
+                log.info("[{}] Completed: {} ({} bytes)", Thread.currentThread().getName(),
+                        outputPath.getFileName(), fileSizeBytes);
+
+                return CompletableFuture.completedFuture(markCompleted(song, outputPath));
+            } finally {
+                Files.deleteIfExists(tempFile);
             }
-
-            long fileSizeBytes = Files.size(tempFile);
-            Files.move(tempFile, outputPath, StandardCopyOption.REPLACE_EXISTING,
-                    StandardCopyOption.ATOMIC_MOVE);
-
-            song.setFileSizeBytes(fileSizeBytes);
-            log.info("[{}] Completed: {} ({} bytes)", Thread.currentThread().getName(),
-                    outputPath.getFileName(), fileSizeBytes);
-
-            return CompletableFuture.completedFuture(markCompleted(song, outputPath));
 
         } catch (Exception ex) {
             log.error("[{}] Failed downloading song id={}: {}",

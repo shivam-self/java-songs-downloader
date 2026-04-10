@@ -1,7 +1,6 @@
 package com.bollywood.songsdownloader.controller;
 
 import com.bollywood.songsdownloader.dto.CrawlRequest;
-import com.bollywood.songsdownloader.model.CrawlSession;
 import com.bollywood.songsdownloader.service.CrawlService;
 import com.bollywood.songsdownloader.service.DownloadQueueService;
 import io.swagger.v3.oas.annotations.Operation;

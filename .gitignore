@@ -1,0 +1,25 @@
+# Java
+target/
+*.class
+*.jar
+*.war
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.eclipse
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Downloads output folder
+downloads/
+
+# Logs
+*.log
+logs/
+
+# Spring Boot
+spring-shell.log

@@ -168,7 +168,12 @@ public class CrawlService {
     private void politeDelay() {
         long delay = appProperties.getCrawl().getPolitenessDelayMs();
         if (delay > 0) {
-            try { Thread.sleep(delay); } catch (InterruptedException ignored) {}
+            try {
+                Thread.sleep(delay);
+            } catch (InterruptedException e) {
+                log.warn("Crawl thread Interrupted during polite delay");
+                Thread.currentThread().interrupt();
+            }
         }
     }
 }
